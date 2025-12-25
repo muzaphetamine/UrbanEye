@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban eye</title>
+  <link rel="stylesheet" href="./output.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chokokutai&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Tiny5&display=swap" rel="stylesheet">
+  <style>
+    body{
+        margin: 0;
+        padding: 0;
+        background-color: black;
+        color: white;
+        height: 100vh;
+        background-image: url(https://th.bing.com/th/id/R.bf3bd5faadd5643bfc6a80f542f74866?rik=Vh3V7uwgZKkdCw&riu=http%3a%2f%2fwww.travelgrove.com%2fblog%2fwp-content%2fuploads%2f2012%2f04%2fmumbai-nokero.jpg&ehk=9Z3efNJbi2AR89GtP219tX6%2br4tlKtvAwAmuxbP%2f7NQ%3d&risl=&pid=ImgRaw&r=0);
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: Roboto, Arial, sans-serif;
+      }
+      header{
+        /* background-color: aqua; */
+        height: 20%;
+        background: rgb(0,0,0);
+        background: linear-gradient(180deg, rgba(0,0,0,1) 20%, rgba(0,0,0,0.8183648459383753) 45%, rgba(0,0,0,0.5522584033613445) 68%, rgba(0,0,0,0.15730042016806722) 93%, rgba(0,0,0,0) 100%);
+        /* border: 2px white solid; */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo{
+        margin-left: 50px;
+        font-family: Tiny5, sans-serif;
+        font-size: 50px;
+        display: flex;
+        align-items: center;
+        color: rgb(55, 206, 55);
+      }
+      .rupee-symbol{
+        font-family: Chokokutai, sans-serif;
+        font-size: 75px;
+        margin-right: 15px;
+      }
+
+      .get-started{
+        background-color: #1a701a;
+        margin-right: 70px;
+        border: none;
+        color: white;
+        font-size: 20px;
+        padding: 7px 15px;
+        border-radius: 40px;
+        font-family: Roboto;
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+      }
+      .get-started:hover{
+        background-color: #1a7c1a;
+        cursor: pointer;
+        transform: scale(1.1);
+        box-shadow: 0px 0px 10px rgb(110, 230, 140);
+      }
+      .get-started:active{
+        transform: scale(0.96);
+      }
+
+      .main-frame{
+        /* border: 1px solid white; */
+        display: flex;
+        flex-direction: column;
+        padding-top: 30px;
+        align-items: center;
+      }
+      .intro-header{
+        font-size: 50px;
+        max-width: 600px;
+        text-align: center;
+        margin-bottom: 0;
+      }
+      .intro-text{
+        font-size: 20px;
+        text-align: center;
+        max-width: 700px;
+      }
+      .extra-text{
+        margin-top: 6px;
+      }
+      .login-text{
+        color: rgb(24, 192, 24);
+        font-weight: bold;
+      }
+      .login-text:hover{
+        color: rgb(38, 138, 38);
+      }
+
+      .info-boxes{
+        background-color: black;
+        border-top: 8px solid rgb(43, 40, 40);
+        height: 80%;
+      }
+  </style>
+</head>
+<body>
+
+  <header>
+    
+    <div class="logo">
+      
+      UrbanEye
+    </div>
+    <button class="get-started" onclick="loadintro()">Get started</button>
+  </header>
+
+
+  <div class="main-frame">
+    <h1 class="intro-header">
+      Report. Reveal. Resolve: A smarter way to fix Our cities
+    </h1>
+    <p class="intro-text">
+      Where everyday moments meet meaningful action, 
+      turning shared observations into insights that shape safer, more responsive urban spaces.
+    </p>
+    <button class="get-started" 
+      onclick="window.open('./signup/signup.html')"
+      style="margin: 0;">
+      Get started
+    </button>
+    <div class="extra-text">
+      Already have an account? 
+      <a href="./login/login.html" class="login-text">login</a>
+    </div>
+  </div>
+
+
+  <!--<div class="info-boxes"
+    style="margin-top: 115px;">
+   
+  </div>
+  <div class="info-boxes">
+  
+  </div>
+  <div class="info-boxes">
+   
+  </div>-->
+
+
+  <script src="script.js"></script>
+</body>
+</html>

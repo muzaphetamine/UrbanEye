@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../output.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Chokokutai&family=Roboto&family=Tiny5&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <title>UrbanEye</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      grid-template-columns: 80px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar map";
+    }
+
+    header {
+      grid-area: header;
+      background-color: #18181b;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    #map {
+      grid-area: map;
+      width: 100%;
+      height: 100%;
+    }
+
+    a img {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body class="bg-zinc-800">
+
+  <header>
+    <img src="../images/main-logo.png" class="h-12 mr-3 hidden md:block" alt="UrbanEye Logo" />
+    <span class="font-semibold text-white text-3xl" style="font-family: Tiny5, sans-serif;">UrbanEye</span>
+  </header>
+
+  <aside class="bg-zinc-900 w-20 h-screen flex flex-col justify-center items-center gap-16">
+    <a href="../homepage/homepage.html">
+      <img src="../images/home-icon.png" class="h-9" alt="home-icon" />
+    </a>
+    <a href="../map/map.html">
+      <img src="../images/map-icon.png" class="h-9" alt="map-icon" />
+    </a>
+    <a href="../profile/profile.html">
+      <img src="../images/profile-icon.png" class="h-9" alt="profile-icon" />
+    </a>
+  </aside>
+  
+
+  <div id="map"></div>
+
+
+  <script>
+    const defaultLocation = [77.6646705760584, 12.970527401036973]; // Bangalore lat,lng fallback
+    let map;
+    let markersLayer;
+    let heatLayer;
+
+    function initMap(position) {
+      const coords = position
+        ? [position.coords.latitude, position.coords.longitude]
+        : defaultLocation;
+
+      map = L.map('map').setView(coords, 13);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(map);
+
+      fetchNearbyReports(coords);
+
+      map.on('zoomend', () => {
+        toggleHeatmapMarkers();
+      });
+    }
+
+    let fetchedPosts = [];
+
+    function fetchNearbyReports(coords) {
+      fetch(`/api/posts?nearLat=${coords[0]}&nearlng=${coords[1]}&maxDistance=12000&limit=100`)
+        .then(res => {
+          if (!res.ok) throw new Error('Network response was not ok');
+          return res.json();
+        })
+        .then(data => {
+          fetchedPosts = data.posts;
+          updateMarkers();
+          toggleHeatmapMarkers();
+
+          // Fit map to ~10km radius around user
+          const bounds = L.latLng(coords[0], coords[1]).toBounds(10000);
+          map.fitBounds(bounds);
+        })
+        .catch(err => {
+          console.error('Fetch error:', err);
+        });
+    }
+
+    function updateMarkers() {
+      if (markersLayer) {
+        markersLayer.clearLayers();
+      } else {
+        markersLayer = L.layerGroup().addTo(map);
+      }
+
+      fetchedPosts.forEach(post => {
+        const lat = post.location.coordinates[1]; // latitude
+        const lng = post.location.coordinates[0]; // longitude
+        const marker = L.marker([lat, lng])
+          .bindPopup(`<img src="${post.imageUrl}" style="max-width:100px;"><br>Upvotes: ${post.upvotes}`);
+        markersLayer.addLayer(marker);
+      });
+    }
+
+    function toggleHeatmapMarkers() {
+      const zoom = map.getZoom();
+      // Leaflet zoom 13 roughly ~5km radius, 12 ~10km, switch at zoom 12
+      if (zoom < 12) {
+        // Show heatmap, hide markers
+        if (markersLayer) map.removeLayer(markersLayer);
+
+        // Prepare heatmap points with intensity based on upvotes
+        const heatPoints = fetchedPosts.map(post => {
+          const lat = post.location.coordinates[1]; // latitude
+          const lng = post.location.coordinates[0]; // longitude
+          let intensity = 0.5;
+          if (post.upvotes >= 100) {
+            intensity = 1;
+          } else if (post.upvotes > 0) {
+            intensity = 0.5 + (post.upvotes / 100) * 0.5;
+          }
+          return [lat, lng, intensity];
+        });
+
+        if (heatLayer) {
+          heatLayer.setLatLngs(heatPoints);
+          if (!map.hasLayer(heatLayer)) map.addLayer(heatLayer);
+        } else {
+          heatLayer = L.heatLayer(heatPoints, { radius: 25, blur: 15, maxZoom: 17 });
+          heatLayer.addTo(map);
+        }
+      } else {
+        // Show markers, hide heatmap
+        if (heatLayer) map.removeLayer(heatLayer);
+        if (markersLayer) map.addLayer(markersLayer);
+      }
+    }
+
+    // Try geolocation
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        initMap,
+        () => initMap(null), // fallback
+        { timeout: 10000 }
+      );
+    } else {
+      initMap(null);
+    }
+  </script>
+</body>
+</html>

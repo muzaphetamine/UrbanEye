@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Post</title>
+  <link rel="stylesheet" href="../output.css">
+
+</head>
+
+<body class="bg-zinc-900 flex items-center justify-center min-h-screen text-zinc-400">
+  <div class="bg-zinc-800 shadow-xl rounded-xl p-6 w-full max-w-md">
+    <div class="sm:mx-auto sm:w-full sm:max-w-sm flex flex-col items-center">
+      <img style="height: 90px; max-width: 100px;" src="/images/main-logo.png" alt="">
+      <h2 class="mt-2 text-center text-2xl/9 font-bold tracking-tight ">Upload</h2>
+    </div>
+
+
+
+    <form id="uploadForm" enctype="multipart/form-data" class="space-y-4">
+
+      <div>
+        <label for="title" class="block font-semibold mb-1">Title</label>
+        <input type="text" id="title" name="title" required
+          class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring focus:border-blue-300" />
+      </div>
+
+      <div>
+        <label for="image" class="block font-semibold mb-1">Image</label>
+        <input type="file" id="image" name="image" accept="image/*" required
+          class="w-full border rounded-lg px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Location</label>
+        <div class="flex gap-2 mb-2">
+          <input type="number" step="any" id="lat" placeholder="Latitude" required
+            class="w-1/2 border rounded-lg px-3 py-2" />
+          <input type="number" step="any" id="lng" placeholder="Longitude" required
+            class="w-1/2 border rounded-lg px-3 py-2" />
+        </div>
+        <button type="button" id="autofillLocation" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+          Autofill Location
+        </button>
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" title="Open Google Maps">
+          <button title="Pick on map!" type="button" class="border-gray-300 cursor-pointer px-3 py-2 rounded-md text-sm">📍</button>
+        </a>
+      </div>
+
+      <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-700">
+        Submit Post
+      </button>
+    </form>
+    <p id="status" class="text-center mt-4 text-sm text-gray-600"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const status = document.getElementById('status');
+
+    document.getElementById('autofillLocation').addEventListener('click', () => {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('lat').value = pos.coords.latitude;
+          document.getElementById('lng').value = pos.coords.longitude;
+        },
+        () => {
+          alert('Could not get location.');
+        }
+      );
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById('title').value;
+      const image = document.getElementById('image').files[0];
+      const lat = parseFloat(document.getElementById('lat').value);
+      const lng = parseFloat(document.getElementById('lng').value);
+
+      if (!title || !image || isNaN(lat) || isNaN(lng)) {
+        status.textContent = 'Please fill in all fields correctly.';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('image', image);
+      formData.append('location', JSON.stringify({ coordinates: [lat, lng] }));
+      formData.append('uploadedBy', '665f13c1986d3f19bff3bb0f'); // Replace with actual ObjectId from localStorage if needed
+
+      status.textContent = 'Uploading...';
+
+      try {
+        const res = await fetch('/api/posts', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          status.textContent = 'Post uploaded successfully!';
+          form.reset();
+        } else {
+          status.textContent = 'Upload failed: ' + (data.error || data.message);
+        }
+      } catch (err) {
+        status.textContent = 'Error submitting form.';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../output.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chokokutai&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Tiny5&display=swap"
+    rel="stylesheet">
+  <title>UrbanEye</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: 60px 1fr;
+      grid-template-columns: 80px 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar map";
+    }
+
+    header {
+      grid-area: header;
+      background-color: #18181b;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    a img {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-800 text-white">
+
+  <header>
+    <img src="../images/main-logo.png" class="h-12 mr-3 hidden md:block" alt="UrbanEye Logo" />
+    <span class="font-semibold text-white text-3xl" style="font-family: Tiny5, sans-serif;">UrbanEye</span>
+  </header>
+
+  <aside class="bg-zinc-900 w-20 h-screen flex flex-col justify-center items-center gap-16">
+    <a href="../homepage/homepage.html">
+      <img src="../images/home-icon.png" class="h-9" alt="home-icon" />
+    </a>
+    <a href="../map/map.html">
+      <img src="../images/map-icon.png" class="h-9" alt="map-icon" />
+    </a>
+    <a href="../profile/profile.html">
+      <img src="../images/profile-icon.png" class="h-9" alt="profile-icon" />
+    </a>
+  </aside>
+
+  <div class="mx-auto p-4" style="width: 800px;">
+    <!-- Profile Header -->
+    <div class="flex flex-col md:flex-row items-center md:items-start md:space-x-12 border-b border-gray-700 pb-6">
+      <img src="https://i.pravatar.cc/150?img=3" alt="Profile" class="w-32 h-32 rounded-full object-cover">
+      <div class="mt-4 md:mt-0 flex-1">
+        <div class="flex items-center space-x-4">
+          <h2 class="text-2xl font-light">username</h2>
+        </div>
+        <div class="flex space-x-6 mt-4 text-sm text-gray-400">
+          <span><strong class="text-white">34</strong> posts</span>
+          <span><strong class="text-white">92</strong> Reputation</span>
+        </div>
+        <div class="mt-4">
+          <p class="font-semibold">JeeruSoda30</p>
+          <p class="text-sm text-gray-400">them potholes wont escape</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="grid grid-cols-3 gap-1 mt-4">
+      <img src="https://source.unsplash.com/random/300x300?sig=1" class="w-full h-40 object-cover">
+      <img src="https://source.unsplash.com/random/300x300?sig=2" class="w-full h-40 object-cover">
+      <img src="https://source.unsplash.com/random/300x300?sig=3" class="w-full h-40 object-cover">
+      <img src="https://source.unsplash.com/random/300x300?sig=4" class="w-full h-40 object-cover">
+      <img src="https://source.unsplash.com/random/300x300?sig=5" class="w-full h-40 object-cover">
+      <img src="https://source.unsplash.com/random/300x300?sig=6" class="w-full h-40 object-cover">
+    </div>
+  </div>
+
+
+
+
+</body>
+
+</html>
